@@ -33,6 +33,11 @@ def create_app():
             return {"open_requests": row["n"]}
         return {}
 
+    @app.route("/health")
+    def health():
+        db.query("SELECT 1")
+        return {"status": "ok"}
+
     @app.errorhandler(403)
     def forbidden(e):
         return render_template("error.html", code=403,

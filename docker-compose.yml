@@ -25,6 +25,28 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  tests:
+    build: ./web
+    profiles: ["test"]
+    environment:
+      TEST_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}_test
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./web:/app
+      - ./db:/db:ro
+      - ./samples:/samples:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "pip install -q --root-user-action=ignore -r requirements-dev.txt
+      && pytest -v -p no:cacheprovider"
 
 volumes:
   pgdata:
