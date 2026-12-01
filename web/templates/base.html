@@ -18,6 +18,11 @@
                class="{{ 'active' if ep.startswith('devices.') and ep != 'devices.history' }}">
                 {{ 'Devices' if g.user.role == 'admin' else 'My devices' }}
             </a>
+            <a href="{{ url_for('requests.list_requests') }}"
+               class="{{ 'active' if ep.startswith('requests.') }}">
+                {{ 'Requests' if g.user.role == 'admin' else 'My requests' }}
+                {% if open_requests %}<span class="nav-count">{{ open_requests }}</span>{% endif %}
+            </a>
             {% if g.user.role == 'admin' %}
             <a href="{{ url_for('devices.history') }}"
                class="{{ 'active' if ep == 'devices.history' }}">History</a>

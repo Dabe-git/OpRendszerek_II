@@ -1,10 +1,11 @@
 import os
 
-from flask import Flask, redirect, render_template, url_for
+from flask import Flask, g, redirect, render_template, url_for
 
 import auth
 import db
 import devices
+import service_requests
 
 
 def create_app():
@@ -14,10 +15,18 @@ def create_app():
     app.teardown_appcontext(db.close_db)
     app.register_blueprint(auth.bp)
     app.register_blueprint(devices.bp)
+    app.register_blueprint(service_requests.bp)
 
     @app.template_filter("label")
     def label(value):
         return str(value).replace("_", " ").capitalize()
+
+    @app.context_processor
+    def nav_counts():
+        if g.get("user") and g.user["role"] == "admin":
+            row = db.query("SELECT count(*) AS n FROM requests WHERE status = 'open'", one=True)
+            return {"open_requests": row["n"]}
+        return {}
 
     @app.route("/")
     @auth.login_required

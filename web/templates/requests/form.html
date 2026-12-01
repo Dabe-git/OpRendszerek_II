@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}New request{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <a class="muted" href="{{ url_for('requests.list_requests') }}">← My requests</a>
+        <h1>New request</h1>
+    </div>
+</div>
+
+{% if devices %}
+<form method="post" class="card form narrow">
+    <label class="field">
+        <span>Device</span>
+        <select name="device_id" required>
+            <option value="">Pick a device…</option>
+            {% for d in devices %}
+            <option value="{{ d.id }}" {{ 'selected' if d.id == form.device_id }}>
+                {{ d.asset_tag }} · {{ d.brand }} {{ d.model }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <div class="field">
+        <span>What do you need?</span>
+        <div class="choice">
+            {% for t in types %}
+            <label>
+                <input type="radio" name="type" value="{{ t }}" required {{ 'checked' if form.type == t }}>
+                <strong>{{ t|label }}</strong>
+                <small class="muted">{{ 'Something is broken, fix it' if t == 'repair' else 'I need a different device' }}</small>
+            </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <label class="field">
+        <span>Description</span>
+        <textarea name="description" required placeholder="What's wrong?">{{ form.description or '' }}</textarea>
+    </label>
+
+    <div class="actions">
+        <button class="btn btn-primary">Send request</button>
+    </div>
+</form>
+{% else %}
+<div class="card empty small">
+    <p>You don't have any devices yet, so there's nothing to report.</p>
+</div>
+{% endif %}
+{% endblock %}

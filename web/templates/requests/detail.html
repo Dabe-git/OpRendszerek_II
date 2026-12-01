@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Request #{{ req.id }}{% endblock %}
+
+{% block content %}
+{% set admin = g.user.role == 'admin' %}
+
+<div class="page-head">
+    <div>
+        <a class="muted" href="{{ url_for('requests.list_requests') }}">← {{ 'Requests' if admin else 'My requests' }}</a>
+        <h1>
+            Request #{{ req.id }}
+            <span class="badge badge-{{ req.status }}">{{ req.status|label }}</span>
+        </h1>
+        <p class="muted">{{ req.type|label }} · opened {{ req.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Details</h2>
+        <dl class="info">
+            <dt>Requested by</dt><dd>{{ req.requester }}</dd>
+            <dt>Device</dt>
+            <dd>
+                {% if req.device_id %}
+                <a class="mono" href="{{ url_for('devices.detail', device_id=req.device_id) }}">{{ req.asset_tag }}</a>
+                <span class="muted">{{ req.brand }} {{ req.model }}</span>
+                {% else %}—{% endif %}
+            </dd>
+            <dt>Type</dt><dd>{{ req.type|label }}</dd>
+            <dt>Last update</dt><dd>{{ req.updated_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+        </dl>
+        <h2 class="mt">Description</h2>
+        <p class="prewrap">{{ req.description }}</p>
+    </div>
+
+    <div>
+        <div class="card">
+            <h2>Admin note</h2>
+            {% if req.admin_note %}
+            <p class="note prewrap">{{ req.admin_note }}</p>
+            {% else %}
+            <p class="muted">No note yet.</p>
+            {% endif %}
+        </div>
+
+        {% if admin and next_status %}
+        <form method="post" action="{{ url_for('requests.update', request_id=req.id) }}" class="card form">
+            <h2>Handle request</h2>
+            <label class="field">
+                <span>New status</span>
+                <select name="status" required>
+                    {% for s in next_status %}
+                    <option value="{{ s }}">{{ s|label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="field">
+                <span>Note for the user</span>
+                <textarea name="admin_note" placeholder="Optional, replaces the current note"></textarea>
+            </label>
+            <div class="actions">
+                <button class="btn btn-primary">Update</button>
+            </div>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

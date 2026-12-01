@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Requests{% endblock %}
+
+{% block content %}
+{% set admin = g.user.role == 'admin' %}
+
+<div class="page-head">
+    <div>
+        <h1>{{ 'Requests' if admin else 'My requests' }}</h1>
+        <p class="muted">{{ reqs|length }} request{{ '' if reqs|length == 1 else 's' }}</p>
+    </div>
+    {% if not admin %}
+    <div class="actions">
+        <a class="btn btn-primary" href="{{ url_for('requests.create') }}">+ New request</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="tabs">
+    <a href="{{ url_for('requests.list_requests') }}" class="{{ 'active' if not status }}">All</a>
+    {% for s in statuses %}
+    <a href="{{ url_for('requests.list_requests', status=s) }}" class="{{ 'active' if s == status }}">{{ s|label }}</a>
+    {% endfor %}
+</div>
+
+<div class="card table-wrap">
+    {% if reqs %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Device</th>
+                {% if admin %}<th>Requested by</th>{% endif %}
+                <th>Description</th>
+                <th>Status</th>
+                <th>Opened</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reqs %}
+            <tr>
+                <td><a class="strong" href="{{ url_for('requests.detail', request_id=r.id) }}">#{{ r.id }}</a></td>
+                <td>{{ r.type|label }}</td>
+                <td class="mono">{{ r.asset_tag or '—' }}</td>
+                {% if admin %}<td>{{ r.requester }}</td>{% endif %}
+                <td class="clip">{{ r.description }}</td>
+                <td><span class="badge badge-{{ r.status }}">{{ r.status|label }}</span></td>
+                <td class="muted">{{ r.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty small"><p>No requests here.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

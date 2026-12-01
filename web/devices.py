@@ -119,9 +119,16 @@ def detail(device_id):
         WHERE h.device_id = %s
         ORDER BY h.created_at DESC, h.id DESC
     """, (device_id,))
+    reqs = query("""
+        SELECT r.*, u.full_name AS requester
+        FROM requests r
+        JOIN users u ON u.id = r.user_id
+        WHERE r.device_id = %s
+        ORDER BY r.created_at DESC
+    """, (device_id,))
     users = query("SELECT id, full_name FROM users ORDER BY full_name")
     return render_template("devices/detail.html", device=device, history=history,
-                           users=users, actions=ACTIONS)
+                           reqs=reqs, users=users, actions=ACTIONS)
 
 
 @bp.route("/new", methods=["GET", "POST"])

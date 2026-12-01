@@ -23,6 +23,10 @@
         </form>
         {% endif %}
     </div>
+    {% elif device.assigned_to == g.user.id %}
+    <div class="actions">
+        <a class="btn btn-primary" href="{{ url_for('requests.create', device_id=device.id) }}">Report a problem</a>
+    </div>
     {% endif %}
 </div>
 
@@ -78,6 +82,22 @@
                         onclick="return confirm('Retire {{ device.asset_tag }}?')">Retire</button>
                 {% endif %}
             </form>
+        </div>
+        {% endif %}
+
+        {% if reqs %}
+        <div class="card">
+            <h2>Requests</h2>
+            <ul class="mini-list">
+                {% for r in reqs %}
+                <li>
+                    <a class="strong" href="{{ url_for('requests.detail', request_id=r.id) }}">#{{ r.id }}</a>
+                    {{ r.type|label }}
+                    <span class="muted">· {{ r.requester }} · {{ r.created_at.strftime('%Y-%m-%d') }}</span>
+                    <span class="badge badge-{{ r.status }}">{{ r.status|label }}</span>
+                </li>
+                {% endfor %}
+            </ul>
         </div>
         {% endif %}
     </div>
