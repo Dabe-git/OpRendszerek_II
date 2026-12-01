@@ -1,0 +1,77 @@
+ Container oprendszerek_ii-db-1 Running 
+ Container oprendszerek_ii-db-1 Waiting 
+ Container oprendszerek_ii-db-1 Healthy 
+ Container oprendszerek_ii-tests-run-a253e0efe466 Creating 
+ Container oprendszerek_ii-tests-run-a253e0efe466 Created 
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 60 items
+
+tests/test_auth.py::test_login_page_loads PASSED                         [  1%]
+tests/test_auth.py::test_pages_need_login PASSED                         [  3%]
+tests/test_auth.py::test_login_with_right_password PASSED                [  5%]
+tests/test_auth.py::test_login_with_wrong_credentials[admin-wrong] PASSED [  6%]
+tests/test_auth.py::test_login_with_wrong_credentials[nobody-admin123] PASSED [  8%]
+tests/test_auth.py::test_login_with_wrong_credentials[nagy.peter-admin123] PASSED [ 10%]
+tests/test_auth.py::test_login_sends_you_back_where_you_were PASSED      [ 11%]
+tests/test_auth.py::test_login_ignores_outside_redirects PASSED          [ 13%]
+tests/test_auth.py::test_logout PASSED                                   [ 15%]
+tests/test_auth.py::test_passwords_are_stored_hashed PASSED              [ 16%]
+tests/test_auth.py::test_users_cant_open_admin_pages[/devices/new] PASSED [ 18%]
+tests/test_auth.py::test_users_cant_open_admin_pages[/devices/1/edit] PASSED [ 20%]
+tests/test_auth.py::test_users_cant_open_admin_pages[/devices/history] PASSED [ 21%]
+tests/test_auth.py::test_users_cant_open_admin_pages[/devices/import] PASSED [ 23%]
+tests/test_auth.py::test_users_cant_open_admin_pages[/devices/export.csv] PASSED [ 25%]
+tests/test_auth.py::test_users_cant_do_admin_actions PASSED              [ 26%]
+tests/test_csv.py::test_sample_file PASSED                               [ 28%]
+tests/test_csv.py::test_duplicate_messages_say_what_matched PASSED       [ 30%]
+tests/test_csv.py::test_importing_twice_adds_nothing_new PASSED          [ 31%]
+tests/test_csv.py::test_duplicates_are_never_overwritten PASSED          [ 33%]
+tests/test_csv.py::test_duplicate_check_ignores_case PASSED              [ 35%]
+tests/test_csv.py::test_semicolons_and_odd_headers PASSED                [ 36%]
+tests/test_csv.py::test_missing_columns PASSED                           [ 38%]
+tests/test_csv.py::test_upload_page_shows_the_summary PASSED             [ 40%]
+tests/test_csv.py::test_upload_rejects_non_utf8 PASSED                   [ 41%]
+tests/test_csv.py::test_export_everything PASSED                         [ 43%]
+tests/test_csv.py::test_export_uses_the_filters PASSED                   [ 45%]
+tests/test_csv.py::test_export_then_import_is_all_duplicates PASSED      [ 46%]
+tests/test_dashboard.py::test_health PASSED                              [ 48%]
+tests/test_dashboard.py::test_admin_dashboard PASSED                     [ 50%]
+tests/test_dashboard.py::test_user_dashboard PASSED                      [ 51%]
+tests/test_dashboard.py::test_unknown_page PASSED                        [ 53%]
+tests/test_devices.py::test_admin_sees_every_device PASSED               [ 55%]
+tests/test_devices.py::test_user_sees_only_own_devices PASSED            [ 56%]
+tests/test_devices.py::test_filter_and_search PASSED                     [ 58%]
+tests/test_devices.py::test_user_cant_see_someone_elses_device PASSED    [ 60%]
+tests/test_devices.py::test_create_device PASSED                         [ 61%]
+tests/test_devices.py::test_create_duplicate_is_rejected[PC-0001-NEW-2] PASSED [ 63%]
+tests/test_devices.py::test_create_duplicate_is_rejected[PC-0100-DL5440-7QK2M1] PASSED [ 65%]
+tests/test_devices.py::test_create_validates_fields PASSED               [ 66%]
+tests/test_devices.py::test_edit_logs_what_changed PASSED                [ 68%]
+tests/test_devices.py::test_deploy_and_receive_back PASSED               [ 70%]
+tests/test_devices.py::test_repaired_device_goes_back_to_its_owner PASSED [ 71%]
+tests/test_devices.py::test_impossible_actions_are_refused[PC-0010-receive] PASSED [ 73%]
+tests/test_devices.py::test_impossible_actions_are_refused[PC-0001-deploy] PASSED [ 75%]
+tests/test_devices.py::test_impossible_actions_are_refused[PC-0022-repair] PASSED [ 76%]
+tests/test_devices.py::test_impossible_actions_are_refused[PC-0001-retire] PASSED [ 78%]
+tests/test_devices.py::test_impossible_actions_are_refused[PC-0010-nonsense] PASSED [ 80%]
+tests/test_devices.py::test_cant_delete_a_deployed_device PASSED         [ 81%]
+tests/test_devices.py::test_delete_takes_the_history_with_it PASSED      [ 83%]
+tests/test_devices.py::test_database_refuses_deployed_device_without_owner PASSED [ 85%]
+tests/test_devices.py::test_database_refuses_unknown_status PASSED       [ 86%]
+tests/test_requests.py::test_user_can_open_a_request PASSED              [ 88%]
+tests/test_requests.py::test_cant_request_for_someone_elses_device PASSED [ 90%]
+tests/test_requests.py::test_only_one_open_request_per_device PASSED     [ 91%]
+tests/test_requests.py::test_admin_moves_a_request_forward PASSED        [ 93%]
+tests/test_requests.py::test_request_cant_skip_steps PASSED              [ 95%]
+tests/test_requests.py::test_closed_request_stays_closed PASSED          [ 96%]
+tests/test_requests.py::test_user_sees_only_own_requests PASSED          [ 98%]
+tests/test_requests.py::test_user_cant_open_someone_elses_request PASSED [100%]
+
+============================= 60 passed in 44.99s ==============================
