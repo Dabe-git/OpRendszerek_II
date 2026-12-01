@@ -1,0 +1,10 @@
+<li class="event event-{{ e.action }}">
+    <div class="event-head">
+        <span class="event-action">{{ e.action|label }}</span>
+        {% if show_device %}
+        <a class="mono strong" href="{{ url_for('devices.detail', device_id=e.device_id) }}">{{ e.asset_tag }}</a>
+        {% endif %}
+        <span class="muted">· {{ e.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ e.actor or 'system' }}</span>
+    </div>
+    {% if e.details %}<div class="event-details">{{ e.details }}</div>{% endif %}
+</li>

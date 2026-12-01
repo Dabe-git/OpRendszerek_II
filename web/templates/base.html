@@ -15,9 +15,13 @@
         <nav class="nav">
             {% set ep = request.endpoint or '' %}
             <a href="{{ url_for('devices.list_devices') }}"
-               class="{{ 'active' if ep.startswith('devices.') }}">
+               class="{{ 'active' if ep.startswith('devices.') and ep != 'devices.history' }}">
                 {{ 'Devices' if g.user.role == 'admin' else 'My devices' }}
             </a>
+            {% if g.user.role == 'admin' %}
+            <a href="{{ url_for('devices.history') }}"
+               class="{{ 'active' if ep == 'devices.history' }}">History</a>
+            {% endif %}
         </nav>
         <div class="user">
             <span class="user-name">{{ g.user.full_name }}</span>

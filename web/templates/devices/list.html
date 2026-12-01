@@ -7,6 +7,11 @@
         <h1>{{ 'Devices' if g.user.role == 'admin' else 'My devices' }}</h1>
         <p class="muted">{{ devices|length }} device{{ '' if devices|length == 1 else 's' }}</p>
     </div>
+    {% if g.user.role == 'admin' %}
+    <div class="actions">
+        <a class="btn btn-primary" href="{{ url_for('devices.create') }}">+ Add device</a>
+    </div>
+    {% endif %}
 </div>
 
 <form class="filters card" method="get">
@@ -39,7 +44,9 @@
         <tbody>
             {% for d in devices %}
             <tr>
-                <td class="mono strong">{{ d.asset_tag }}</td>
+                <td class="mono strong">
+                    <a href="{{ url_for('devices.detail', device_id=d.id) }}">{{ d.asset_tag }}</a>
+                </td>
                 <td>{{ d.type|label }}</td>
                 <td>{{ d.brand }} {{ d.model }}</td>
                 <td class="mono muted">{{ d.serial_number }}</td>

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ device.asset_tag }}{% endblock %}
+
+{% block content %}
+{% set admin = g.user.role == 'admin' %}
+
+<div class="page-head">
+    <div>
+        <a class="muted" href="{{ url_for('devices.list_devices') }}">← All devices</a>
+        <h1>
+            <span class="mono">{{ device.asset_tag }}</span>
+            <span class="badge badge-{{ device.status }}">{{ device.status|label }}</span>
+        </h1>
+        <p class="muted">{{ device.brand }} {{ device.model }}</p>
+    </div>
+    {% if admin %}
+    <div class="actions">
+        <a class="btn btn-ghost" href="{{ url_for('devices.edit', device_id=device.id) }}">Edit</a>
+        {% if device.status != 'deployed' %}
+        <form method="post" action="{{ url_for('devices.delete', device_id=device.id) }}"
+              onsubmit="return confirm('Delete {{ device.asset_tag }}? Its history goes with it.')">
+            <button class="btn btn-danger">Delete</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="grid-2">
+    <div>
+        <div class="card">
+            <h2>Details</h2>
+            <dl class="info">
+                <dt>Type</dt><dd>{{ device.type|label }}</dd>
+                <dt>Brand</dt><dd>{{ device.brand }}</dd>
+                <dt>Model</dt><dd>{{ device.model }}</dd>
+                <dt>Serial</dt><dd class="mono">{{ device.serial_number }}</dd>
+                <dt>Owner</dt><dd>{{ device.owner or '—' }}</dd>
+                <dt>Purchased</dt><dd>{{ device.purchase_date or '—' }}</dd>
+                <dt>Notes</dt><dd>{{ device.notes or '—' }}</dd>
+            </dl>
+        </div>
+
+        {% if admin and device.status != 'retired' %}
+        <div class="card">
+            <h2>Actions</h2>
+            {% set s = device.status %}
+
+            {% if s in actions.deploy[0] %}
+            <form method="post" action="{{ url_for('devices.action', device_id=device.id) }}" class="action-row">
+                <input type="hidden" name="action" value="deploy">
+                <select name="user_id" required>
+                    <option value="">Deploy to…</option>
+                    {% for u in users %}
+                    <option value="{{ u.id }}">{{ u.full_name }}</option>
+                    {% endfor %}
+                </select>
+                <input name="note" placeholder="Note (optional)">
+                <button class="btn btn-primary">Deploy</button>
+            </form>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('devices.action', device_id=device.id) }}" class="action-row">
+                <input name="note" placeholder="Note (optional)">
+                {% if s in actions.receive[0] %}
+                <button class="btn btn-ghost" name="action" value="receive">Receive back</button>
+                {% endif %}
+                {% if s in actions.repair[0] %}
+                <button class="btn btn-ghost" name="action" value="repair">Send to repair</button>
+                {% endif %}
+                {% if s in actions.repair_done[0] %}
+                <button class="btn btn-primary" name="action" value="repair_done">
+                    {{ 'Return to ' ~ device.owner if device.owner else 'Back in stock' }}
+                </button>
+                {% endif %}
+                {% if s in actions.retire[0] %}
+                <button class="btn btn-danger" name="action" value="retire"
+                        onclick="return confirm('Retire {{ device.asset_tag }}?')">Retire</button>
+                {% endif %}
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>History</h2>
+        {% if history %}
+        <ul class="timeline">
+            {% for e in history %}{% include "devices/_event.html" %}{% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">Nothing yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

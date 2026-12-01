@@ -226,6 +226,54 @@ textarea { resize: vertical; min-height: 90px; }
 .empty.small { padding: 2.5rem 1rem; }
 .empty-code { font-size: 4rem; font-weight: 800; color: var(--primary); line-height: 1; }
 
+/* device detail */
+.page-head h1 { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.grid-2 > .card, .grid-2 > div > .card:last-child { margin-bottom: 0; }
+
+.info { display: grid; grid-template-columns: 120px 1fr; gap: .6rem 1rem; margin: 0; }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.info dd { margin: 0; }
+
+.action-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.action-row:last-child { margin-bottom: 0; }
+.action-row input, .action-row select { flex: 1; min-width: 150px; }
+
+/* history timeline */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.event {
+    position: relative;
+    padding: 0 0 1.1rem 1.5rem;
+    border-left: 2px solid var(--border);
+    margin-left: 6px;
+}
+.event:last-child { padding-bottom: 0; border-left-color: transparent; }
+.event::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #94a3b8;
+    border: 2px solid var(--surface);
+}
+.event-created::before   { background: #22c55e; }
+.event-deployed::before  { background: #3b82f6; }
+.event-received::before  { background: #8b5cf6; }
+.event-in_repair::before { background: #f59e0b; }
+.event-repaired::before  { background: #14b8a6; }
+.event-retired::before   { background: #64748b; }
+.event-updated::before   { background: var(--primary); }
+.event-head { display: flex; gap: .4rem; flex-wrap: wrap; align-items: baseline; font-size: .9rem; }
+.event-action { font-weight: 600; }
+.event-details { margin-top: .15rem; font-size: .9rem; }
+
+@media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
 /* login */
 .login-wrap { min-height: 80vh; display: grid; place-items: center; }
 .login-card { width: 100%; max-width: 380px; padding: 2rem; }

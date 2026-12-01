@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>History</h1>
+        <p class="muted">Last {{ events|length }} events across all devices</p>
+    </div>
+</div>
+
+<div class="card">
+    {% set show_device = true %}
+    <ul class="timeline">
+        {% for e in events %}{% include "devices/_event.html" %}{% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit ' ~ device.asset_tag if editing else 'New device' }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <a class="muted" href="{{ url_for('devices.detail', device_id=device_id) if editing else url_for('devices.list_devices') }}">← Back</a>
+        <h1>{{ 'Edit ' ~ device.asset_tag if editing else 'New device' }}</h1>
+    </div>
+</div>
+
+<form method="post" class="card form">
+    <div class="form-grid">
+        <label class="field">
+            <span>Asset tag</span>
+            <input name="asset_tag" value="{{ device.asset_tag or '' }}" placeholder="PC-0026" required>
+        </label>
+        <label class="field">
+            <span>Serial number</span>
+            <input name="serial_number" value="{{ device.serial_number or '' }}" required>
+        </label>
+        <label class="field">
+            <span>Type</span>
+            <select name="type">
+                {% for t in types %}
+                <option value="{{ t }}" {{ 'selected' if device.type == t }}>{{ t|label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="field">
+            <span>Brand</span>
+            <input name="brand" value="{{ device.brand or '' }}" placeholder="Dell" required>
+        </label>
+        <label class="field">
+            <span>Model</span>
+            <input name="model" value="{{ device.model or '' }}" placeholder="Latitude 5440" required>
+        </label>
+        <label class="field">
+            <span>Purchase date</span>
+            <input name="purchase_date" type="date" value="{{ device.purchase_date or '' }}">
+        </label>
+    </div>
+    <label class="field">
+        <span>Notes</span>
+        <textarea name="notes">{{ device.notes or '' }}</textarea>
+    </label>
+    <div class="actions">
+        <button class="btn btn-primary">{{ 'Save changes' if editing else 'Add device' }}</button>
+    </div>
+</form>
+{% endblock %}
