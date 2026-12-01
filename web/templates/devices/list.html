@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Devices{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{{ 'Devices' if g.user.role == 'admin' else 'My devices' }}</h1>
+        <p class="muted">{{ devices|length }} device{{ '' if devices|length == 1 else 's' }}</p>
+    </div>
+</div>
+
+<form class="filters card" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search tag, serial, model, owner…">
+    <select name="status">
+        <option value="">All statuses</option>
+        {% for s in statuses %}
+        <option value="{{ s }}" {{ 'selected' if s == status }}>{{ s|label }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-primary">Filter</button>
+    {% if q or status %}
+    <a class="btn btn-ghost" href="{{ url_for('devices.list_devices') }}">Clear</a>
+    {% endif %}
+</form>
+
+<div class="card table-wrap">
+    {% if devices %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Asset tag</th>
+                <th>Type</th>
+                <th>Device</th>
+                <th>Serial</th>
+                <th>Status</th>
+                <th>Owner</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in devices %}
+            <tr>
+                <td class="mono strong">{{ d.asset_tag }}</td>
+                <td>{{ d.type|label }}</td>
+                <td>{{ d.brand }} {{ d.model }}</td>
+                <td class="mono muted">{{ d.serial_number }}</td>
+                <td><span class="badge badge-{{ d.status }}">{{ d.status|label }}</span></td>
+                <td>{{ d.owner or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty small">
+        <p>No devices found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

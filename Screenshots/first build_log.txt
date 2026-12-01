@@ -1,0 +1,95 @@
+abe@fentanyl:~/OpRendszerek_II$ git pull
+remote: Enumerating objects: 17, done.
+remote: Counting objects: 100% (17/17), done.
+remote: Compressing objects: 100% (10/10), done.
+remote: Total 15 (delta 2), reused 15 (delta 2), pack-reused 0 (from 0)
+Unpacking objects: 100% (15/15), 78.61 KiB | 659.00 KiB/s, done.
+From https://github.com/Dabe-git/OpRendszerek_II
+   f36376c..5f5ceb1  main       -> origin/main
+Updating f36376c..5f5ceb1
+Fast-forward
+ Screenshots/1.st test build.png                  | Bin 0 -> 28735 bytes
+ "Screenshots/New Sz\303\266veges dokumentum.txt" |   0
+ Screenshots/pulling db to vm.png                 | Bin 0 -> 56153 bytes
+ Screenshots/test_build_log.txt                   |  75 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docker-compose.yml                               |  30 ++++++++++++++++++++++++++++++
+ web/.dockerignore                                |   4 ++++
+ web/Dockerfile                                   |  12 ++++++++++++
+ web/app.py                                       |  36 ++++++++++++++++++++++++++++++++++++
+ web/requirements.txt                             |   3 +++
+ web/templates/devices.html                       |  25 +++++++++++++++++++++++++
+ 10 files changed, 185 insertions(+)
+ create mode 100644 Screenshots/1.st test build.png
+ create mode 100644 "Screenshots/New Sz\303\266veges dokumentum.txt"
+ create mode 100644 Screenshots/pulling db to vm.png
+ create mode 100644 Screenshots/test_build_log.txt
+ create mode 100644 docker-compose.yml
+ create mode 100644 web/.dockerignore
+ create mode 100644 web/Dockerfile
+ create mode 100644 web/app.py
+ create mode 100644 web/requirements.txt
+ create mode 100644 web/templates/devices.html
+dabe@fentanyl:~/OpRendszerek_II$ docker compose up --build -d
+[+] Building 53.0s (20/20) FINISHED                                                                                                                            
+ => [internal] load local bake definitions                                                                                                                0.0s
+ => => reading from stdin 939B                                                                                                                            0.0s
+ => [web internal] load build definition from Dockerfile                                                                                                  0.4s
+ => => transferring dockerfile: 247B                                                                                                                      0.0s
+ => [db internal] load build definition from Dockerfile                                                                                                   0.2s
+ => => transferring dockerfile: 105B                                                                                                                      0.0s
+ => [db internal] load metadata for docker.io/library/postgres:16-alpine                                                                                  1.4s
+ => [web internal] load metadata for docker.io/library/python:3.12-slim                                                                                   2.5s
+ => [db internal] load .dockerignore                                                                                                                      0.1s
+ => => transferring context: 2B                                                                                                                           0.0s
+ => [db internal] load build context                                                                                                                      0.1s
+ => => transferring context: 30B                                                                                                                          0.0s
+ => [db 1/2] FROM docker.io/library/postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d                            0.4s
+ => => resolve docker.io/library/postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d                               0.3s
+ => CACHED [db 2/2] COPY init.sql /docker-entrypoint-initdb.d/                                                                                            0.0s
+ => [db] exporting to image                                                                                                                               1.7s
+ => => exporting layers                                                                                                                                   0.1s
+ => => exporting manifest sha256:296dc3ac0b0ac741b63d5d357b790744039575da2bcd3874db792c4a430778c8                                                         0.1s
+ => => exporting config sha256:8c74359a9b8bc92c1f611f54e4a223af131efc9a2c33837def5250d45d80abde                                                           0.1s
+ => => exporting attestation manifest sha256:1b171359adfa6d795448c3dc3df36ee1237c799f3c55ccf53d1671d585bd1afa                                             0.2s
+ => => exporting manifest list sha256:300e1e02168029b86b8ee5306667ebdac1c176e649277a10f47ee1983aa83b94                                                    0.1s
+ => => naming to docker.io/library/oprendszerek_ii-db:latest                                                                                              0.1s
+ => => unpacking to docker.io/library/oprendszerek_ii-db:latest                                                                                           0.1s
+ => [web internal] load .dockerignore                                                                                                                     0.5s
+ => => transferring context: 81B                                                                                                                          0.0s
+ => [web 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                            23.1s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                 0.5s
+ => => sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B                                                                0.3s
+ => => sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB                                                          3.7s
+ => => sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB                                                            1.7s
+ => => sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB                                                          6.5s
+ => => extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861                                                                 8.8s
+ => => extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6                                                                 0.7s
+ => => extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712                                                                 4.9s
+ => => extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233                                                                 0.2s
+ => [web internal] load build context                                                                                                                     0.5s
+ => => transferring context: 2.00kB                                                                                                                       0.1s
+ => [db] resolving provenance for metadata file                                                                                                           0.3s
+ => [web 2/5] WORKDIR /app                                                                                                                                1.1s
+ => [web 3/5] COPY requirements.txt .                                                                                                                     0.3s
+ => [web 4/5] RUN pip install --no-cache-dir -r requirements.txt                                                                                         13.2s
+ => [web 5/5] COPY . .                                                                                                                                    0.6s
+ => [web] exporting to image                                                                                                                              9.0s
+ => => exporting layers                                                                                                                                   5.2s
+ => => exporting manifest sha256:a325a8114d2979f976883974ea9757278d83dec04e983f93d079bc98492c3e2f                                                         0.1s
+ => => exporting config sha256:043f7c9103284a6f067adeb86336ec50dbac886b8e4262e80b2ce391868e7286                                                           0.1s
+ => => exporting attestation manifest sha256:36f54efa7dc5e141f0b7fdd108f58f58253bdf35b48f057cf7f909d5e4bf3365                                             0.1s
+ => => exporting manifest list sha256:2c0bd8c64fed05fdad8c07f5d7c710f56d6b7a0efc80553acc9b499830873d38                                                    0.1s
+ => => naming to docker.io/library/oprendszerek_ii-web:latest                                                                                             0.0s
+ => => unpacking to docker.io/library/oprendszerek_ii-web:latest                                                                                          2.8s
+ => [web] resolving provenance for metadata file                                                                                                          0.1s
+[+] up 6/6
+ ✔ Image oprendszerek_ii-db        Built                                                                                                                  54.6s
+ ✔ Image oprendszerek_ii-web       Built                                                                                                                  54.2s
+ ✔ Volume oprendszerek_ii_pgdata   Created                                                                                                                 0.0s
+ ✔ Network oprendszerek_ii_default Created                                                                                                                 0.5s
+ ✔ Container oprendszerek_ii-db-1  Healthy                                                                                                                14.9s
+ ✔ Container oprendszerek_ii-web-1 Started                                                                                                                15.6s
+dabe@fentanyl:~/OpRendszerek_II$ docker compose ps
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+oprendszerek_ii-db-1    oprendszerek_ii-db    "docker-entrypoint.s…"   db        58 seconds ago   Up 55 seconds (healthy)   5432/tcp
+oprendszerek_ii-web-1   oprendszerek_ii-web   "gunicorn --bind 0.0…"   web       57 seconds ago   Up 42 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp

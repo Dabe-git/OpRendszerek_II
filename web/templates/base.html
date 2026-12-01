@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Inventory{% endblock %} · Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if g.user %}
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-logo">▣</span> Inventory
+        </a>
+        <nav class="nav">
+            {% set ep = request.endpoint or '' %}
+            <a href="{{ url_for('devices.list_devices') }}"
+               class="{{ 'active' if ep.startswith('devices.') }}">
+                {{ 'Devices' if g.user.role == 'admin' else 'My devices' }}
+            </a>
+        </nav>
+        <div class="user">
+            <span class="user-name">{{ g.user.full_name }}</span>
+            <span class="role role-{{ g.user.role }}">{{ g.user.role }}</span>
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('auth.logout') }}">Log out</a>
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
