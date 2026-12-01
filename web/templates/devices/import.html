@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Import devices{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <a class="muted" href="{{ url_for('devices.list_devices') }}">← Devices</a>
+        <h1>Import devices</h1>
+        <p class="muted">Adds new devices only. Anything matching an existing asset tag or serial is skipped, never overwritten.</p>
+    </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="card upload">
+    <input type="file" name="file" accept=".csv,text/csv" required>
+    <button class="btn btn-primary">Import</button>
+    <p class="muted small">
+        Columns: <span class="mono">asset_tag, serial_number, type, brand, model</span>
+        (+ optional <span class="mono">purchase_date, notes</span>). Comma or semicolon separated,
+        any other columns are ignored. New devices go in as <em>in stock</em>.
+    </p>
+</form>
+
+{% if results is not none %}
+<div class="stats">
+    <div class="stat stat-added"><span>{{ counts.added }}</span>added</div>
+    <div class="stat stat-duplicate"><span>{{ counts.duplicate }}</span>skipped (duplicate)</div>
+    <div class="stat stat-error"><span>{{ counts.error }}</span>with errors</div>
+</div>
+
+<div class="card table-wrap">
+    {% if results %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Line</th>
+                <th>Asset tag</th>
+                <th>Serial</th>
+                <th>Device</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr class="row-{{ r.outcome }}">
+                <td class="muted">{{ r.line }}</td>
+                <td class="mono strong">{{ r.data.asset_tag or '—' }}</td>
+                <td class="mono">{{ r.data.serial_number or '—' }}</td>
+                <td>{{ r.data.brand }} {{ r.data.model }}</td>
+                <td>
+                    <span class="result result-{{ r.outcome }}">{{ r.outcome|label }}</span>
+                    {% if r.outcome != 'added' %}{{ r.message }}{% endif %}
+                    {% if r.device_id %}
+                    <a href="{{ url_for('devices.detail', device_id=r.device_id) }}">view</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty small"><p>The file had a header but no rows.</p></div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

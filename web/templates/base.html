@@ -9,13 +9,15 @@
 <body>
     {% if g.user %}
     <header class="topbar">
-        <a class="brand" href="{{ url_for('index') }}">
+        <a class="brand" href="{{ url_for('dashboard.index') }}">
             <span class="brand-logo">▣</span> Inventory
         </a>
         <nav class="nav">
             {% set ep = request.endpoint or '' %}
+            <a href="{{ url_for('dashboard.index') }}"
+               class="{{ 'active' if ep == 'dashboard.index' }}">Dashboard</a>
             <a href="{{ url_for('devices.list_devices') }}"
-               class="{{ 'active' if ep.startswith('devices.') and ep != 'devices.history' }}">
+               class="{{ 'active' if (ep.startswith('devices.') and ep != 'devices.history') or ep.startswith('device_csv.') }}">
                 {{ 'Devices' if g.user.role == 'admin' else 'My devices' }}
             </a>
             <a href="{{ url_for('requests.list_requests') }}"

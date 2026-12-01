@@ -9,6 +9,8 @@
     </div>
     {% if g.user.role == 'admin' %}
     <div class="actions">
+        <a class="btn btn-ghost" href="{{ url_for('device_csv.import_csv') }}">Import CSV</a>
+        <a class="btn btn-ghost" href="{{ url_for('device_csv.export', q=q or None, status=status or None) }}">Export CSV</a>
         <a class="btn btn-primary" href="{{ url_for('devices.create') }}">+ Add device</a>
     </div>
     {% endif %}

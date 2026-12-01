@@ -43,13 +43,13 @@ def admin_required(view):
 def safe_next(url):
     if url and url.startswith("/") and not url.startswith("//"):
         return url
-    return url_for("index")
+    return url_for("dashboard.index")
 
 
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if g.user:
-        return redirect(url_for("index"))
+        return redirect(url_for("dashboard.index"))
 
     if request.method == "POST":
         username = request.form.get("username", "").strip()

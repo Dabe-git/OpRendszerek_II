@@ -1,0 +1,11 @@
+asset_tag,serial_number,type,brand,model,purchase_date,notes
+PC-0030,DL5450-4KX9P2,laptop,Dell,Latitude 5450,2025-10-06,New batch
+PC-0031,DL5450-4KX9P3,laptop,Dell,Latitude 5450,2025-10-06,New batch
+PC-0032,LNM70-MJ0J8Q1Z,desktop,Lenovo,ThinkCentre M70q Gen 5,2025-10-06,
+PC-0001,XX-NEW-SERIAL-1,laptop,Dell,Latitude 5440,2025-10-06,asset tag already exists
+PC-0033,HP840-5CD3401KQ,laptop,HP,EliteBook 840 G10,2025-10-06,serial already exists (PC-0005)
+PC-0034,HP650-5CG4410AA,tablet,HP,ProBook 650,2025-10-06,invalid type
+PC-0035,,laptop,HP,ProBook 650,2025-10-06,missing serial
+PC-0036,LNE14-PW1D2E3F,laptop,Lenovo,ThinkPad E14,15/10/2025,bad date format
+PC-0030,DL5450-9ZZ1A1,laptop,Dell,Latitude 5450,2025-10-06,same asset tag as line 2
+PC-0037,HP450-5CG5521QB,laptop,HP,ProBook 450 G10,2025-11-20,

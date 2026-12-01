@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Hi, {{ g.user.full_name.split(' ')[-1] }} 👋</h1>
+        <p class="muted">{{ 'Here’s how the inventory looks right now.' if g.user.role == 'admin' else 'Your devices and requests at a glance.' }}</p>
+    </div>
+</div>
+
+{% if g.user.role == 'admin' %}
+
+<div class="tiles">
+    <a class="tile" href="{{ url_for('devices.list_devices') }}">
+        <span class="tile-label">All devices</span>
+        <span class="tile-value">{{ device_total }}</span>
+    </a>
+    {% for s in ['in_stock', 'deployed', 'in_repair', 'retired'] %}
+    <a class="tile tile-{{ s }}" href="{{ url_for('devices.list_devices', status=s) }}">
+        <span class="tile-label">{{ s|label }}</span>
+        <span class="tile-value">{{ device_counts.get(s, 0) }}</span>
+        <span class="tile-bar"><span style="width: {{ (device_counts.get(s, 0) / (device_total or 1) * 100)|round }}%"></span></span>
+    </a>
+    {% endfor %}
+</div>
+
+<div class="grid-2">
+    <div>
+        <div class="card">
+            <div class="card-head">
+                <h2>Requests</h2>
+                <a href="{{ url_for('requests.list_requests') }}">See all →</a>
+            </div>
+            <div class="req-counts">
+                {% for s in ['open', 'in_progress', 'done', 'rejected'] %}
+                <a href="{{ url_for('requests.list_requests', status=s) }}">
+                    <strong>{{ request_counts.get(s, 0) }}</strong>
+                    <span class="badge badge-{{ s }}">{{ s|label }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Needs attention</h2>
+            {% if waiting %}
+            <ul class="mini-list">
+                {% for r in waiting %}
+                <li>
+                    <a class="strong" href="{{ url_for('requests.detail', request_id=r.id) }}">#{{ r.id }}</a>
+                    {{ r.type|label }} · <span class="mono">{{ r.asset_tag or '—' }}</span>
+                    <span class="muted">· {{ r.requester }} · {{ 'today' if r.age_days == 0 else r.age_days ~ 'd ago' }}</span>
+                    <span class="badge badge-{{ r.status }}">{{ r.status|label }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">Nothing waiting, nice.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Devices by brand</h2>
+            <p class="muted small">Active devices (not retired), darker part is deployed</p>
+            <div class="bars">
+                {% for b in by_brand %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ b.brand }}</span>
+                    <span class="bar">
+                        <span class="bar-fill" style="width: {{ (b.n / brand_max * 100)|round }}%">
+                            <span class="bar-deployed" style="width: {{ (b.deployed / b.n * 100)|round }}%"></span>
+                        </span>
+                    </span>
+                    <span class="bar-value">{{ b.deployed }}/{{ b.n }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Recent activity</h2>
+            <a href="{{ url_for('devices.history') }}">Full history →</a>
+        </div>
+        {% set show_device = true %}
+        <ul class="timeline">
+            {% for e in recent %}{% include "devices/_event.html" %}{% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% else %}
+
+<div class="tiles">
+    <a class="tile" href="{{ url_for('devices.list_devices') }}">
+        <span class="tile-label">My devices</span>
+        <span class="tile-value">{{ my_devices|length }}</span>
+    </a>
+    {% for s in ['open', 'in_progress', 'done'] %}
+    <a class="tile tile-{{ s }}" href="{{ url_for('requests.list_requests', status=s) }}">
+        <span class="tile-label">{{ s|label }} requests</span>
+        <span class="tile-value">{{ request_counts.get(s, 0) }}</span>
+    </a>
+    {% endfor %}
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-head">
+            <h2>My devices</h2>
+            <a href="{{ url_for('devices.list_devices') }}">See all →</a>
+        </div>
+        {% if my_devices %}
+        <ul class="mini-list">
+            {% for d in my_devices %}
+            <li>
+                <a class="mono strong" href="{{ url_for('devices.detail', device_id=d.id) }}">{{ d.asset_tag }}</a>
+                {{ d.brand }} {{ d.model }}
+                <span class="badge badge-{{ d.status }}">{{ d.status|label }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">You don't have any devices yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Latest requests</h2>
+            <a href="{{ url_for('requests.create') }}">+ New</a>
+        </div>
+        {% if my_requests %}
+        <ul class="mini-list">
+            {% for r in my_requests %}
+            <li class="stacked">
+                <div>
+                    <a class="strong" href="{{ url_for('requests.detail', request_id=r.id) }}">#{{ r.id }}</a>
+                    {{ r.type|label }} · <span class="mono">{{ r.asset_tag or '—' }}</span>
+                    <span class="badge badge-{{ r.status }}">{{ r.status|label }}</span>
+                </div>
+                {% if r.admin_note %}<div class="muted small">Admin: {{ r.admin_note }}</div>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No requests yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}

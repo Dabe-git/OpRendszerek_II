@@ -73,11 +73,9 @@ def get_device(device_id):
     return device
 
 
-@bp.route("/")
-@login_required
-def list_devices():
+def filtered_devices(args):
     sql = """
-        SELECT d.*, u.full_name AS owner
+        SELECT d.*, u.full_name AS owner, u.username AS owner_username
         FROM devices d
         LEFT JOIN users u ON u.id = d.assigned_to
         WHERE 1 = 1
@@ -88,19 +86,25 @@ def list_devices():
         sql += " AND d.assigned_to = %s"
         params.append(g.user["id"])
 
-    status = request.args.get("status", "")
+    status = args.get("status", "")
     if status in STATUSES:
         sql += " AND d.status = %s"
         params.append(status)
 
-    q = request.args.get("q", "").strip()
+    q = args.get("q", "").strip()
     if q:
         sql += """ AND (d.asset_tag ILIKE %s OR d.serial_number ILIKE %s
                    OR d.brand ILIKE %s OR d.model ILIKE %s OR u.full_name ILIKE %s)"""
         params += [f"%{q}%"] * 5
 
     sql += " ORDER BY d.asset_tag"
-    devices = query(sql, params)
+    return query(sql, params), status, q
+
+
+@bp.route("/")
+@login_required
+def list_devices():
+    devices, status, q = filtered_devices(request.args)
     return render_template("devices/list.html", devices=devices,
                            statuses=STATUSES, status=status, q=q)
 
