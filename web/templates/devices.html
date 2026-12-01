@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Devices</title>
+</head>
+<body>
+    <h1>Devices</h1>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Asset tag</th><th>Type</th><th>Brand</th><th>Model</th><th>Status</th><th>Owner</th>
+        </tr>
+        {% for d in devices %}
+        <tr>
+            <td>{{ d.asset_tag }}</td>
+            <td>{{ d.type }}</td>
+            <td>{{ d.brand }}</td>
+            <td>{{ d.model }}</td>
+            <td>{{ d.status }}</td>
+            <td>{{ d.owner or "-" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
